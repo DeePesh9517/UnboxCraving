@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import type { Prisma } from "@prisma/client";
 import { getPrisma, isPostgresConfigured } from "@/lib/prisma";
@@ -44,7 +45,14 @@ interface LocalDatabaseSchema {
   storeSetting: StoreSetting;
 }
 
-const LOCAL_DB_PATH = path.join(process.cwd(), "data", "local-db.json");
+const LOCAL_DB_PATH =
+  process.env.VERCEL === "1"
+    ? path.join(os.tmpdir(), "unbox-cravings-db.json")
+    : path.join(process.cwd(), "data", "local-db.json");
+
+const globalForLocalDb = globalThis as unknown as {
+  __ucLocalDb: LocalDatabaseSchema | undefined;
+};
 
 function makeId(prefix: string): string {
   return `${prefix}_${crypto.randomBytes(8).toString("hex")}`;
@@ -194,36 +202,39 @@ function buildInitialLocalDb(): LocalDatabaseSchema {
 
 function readLocalDb(): LocalDatabaseSchema {
   try {
-    if (!fs.existsSync(LOCAL_DB_PATH)) {
-      const initial = buildInitialLocalDb();
-      writeLocalDb(initial);
-      return initial;
+    if (fs.existsSync(LOCAL_DB_PATH)) {
+      const raw = fs.readFileSync(LOCAL_DB_PATH, "utf8");
+      const parsed = JSON.parse(raw) as LocalDatabaseSchema;
+      if (parsed.storeSetting && Array.isArray(parsed.products)) {
+        globalForLocalDb.__ucLocalDb = parsed;
+        return parsed;
+      }
     }
-    const raw = fs.readFileSync(LOCAL_DB_PATH, "utf8");
-    const parsed = JSON.parse(raw) as LocalDatabaseSchema;
-    if (!parsed.storeSetting || !Array.isArray(parsed.products)) {
-      const initial = buildInitialLocalDb();
-      writeLocalDb(initial);
-      return initial;
-    }
-    return parsed;
   } catch {
-    const initial = buildInitialLocalDb();
-    try {
-      writeLocalDb(initial);
-    } catch {
-      // Read-only filesystem fallback
-    }
-    return initial;
+    // Fall through to memory/initial seed
   }
+
+  if (globalForLocalDb.__ucLocalDb) {
+    return globalForLocalDb.__ucLocalDb;
+  }
+
+  const initial = buildInitialLocalDb();
+  globalForLocalDb.__ucLocalDb = initial;
+  writeLocalDb(initial);
+  return initial;
 }
 
 function writeLocalDb(data: LocalDatabaseSchema): void {
-  const dir = path.dirname(LOCAL_DB_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  globalForLocalDb.__ucLocalDb = data;
+  try {
+    const dir = path.dirname(LOCAL_DB_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(data, null, 2), "utf8");
+  } catch (err) {
+    console.warn("Local DB file write skipped (using in-memory store):", err);
   }
-  fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(data, null, 2), "utf8");
 }
 
 let pgBootstrapped = false;

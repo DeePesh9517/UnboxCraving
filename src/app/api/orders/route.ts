@@ -8,7 +8,7 @@ const orderItemSchema = z.object({
   productId: z.string().optional(),
   productName: z.string().min(1),
   variantLabel: z.string().min(1),
-  dietary: z.enum(["Eggless", "With Egg"]),
+  dietary: z.string().min(1).default("Eggless"),
   flavor: z.string().optional(),
   cakeMessage: z.string().max(120).optional(),
   unitPrice: z.coerce.number().int().positive(),
