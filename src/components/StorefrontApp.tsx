@@ -667,10 +667,21 @@ export function StorefrontApp({
                   Chat on WhatsApp
                 </a>
                 {settings.instagramHandle && (
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-pink-50 px-3.5 py-2 text-xs font-bold text-[#FF2E6B]">
+                  <a
+                    href={
+                      settings.instagramHandle.startsWith("http")
+                        ? settings.instagramHandle
+                        : `https://www.instagram.com/${settings.instagramHandle.replace(/^@/, "")}/`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-pink-50 border border-pink-200 px-3.5 py-2 text-xs font-bold text-[#FF2E6B] hover:bg-gradient-to-r hover:from-[#FF3B74] hover:to-[#FF7A59] hover:text-white hover:border-transparent transition"
+                  >
                     <Instagram className="h-4 w-4" />
-                    {settings.instagramHandle}
-                  </span>
+                    {settings.instagramHandle.startsWith("http")
+                      ? "@_meenus_kitchen_"
+                      : settings.instagramHandle}
+                  </a>
                 )}
               </div>
             </div>

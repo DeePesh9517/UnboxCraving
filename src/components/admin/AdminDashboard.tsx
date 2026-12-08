@@ -1426,6 +1426,23 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                     </div>
                   </div>
 
+                  <div>
+                    <label className="block text-xs font-bold text-[#6E4E44] mb-1">
+                      Instagram Handle
+                    </label>
+                    <input
+                      value={settings.instagramHandle}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          instagramHandle: e.target.value,
+                        })
+                      }
+                      placeholder="@_meenus_kitchen_"
+                      className="w-full rounded-xl border-2 border-orange-100 px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     disabled={savingSettings}

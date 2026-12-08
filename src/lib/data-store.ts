@@ -356,6 +356,11 @@ export async function getStoreSetting(): Promise<StoreSetting> {
           s.whatsappNumber === "919876543210"
             ? DEFAULT_STORE_SETTING.whatsappNumber
             : s.whatsappNumber,
+        instagramHandle:
+          s.instagramHandle === "@unboxcraving" ||
+          s.instagramHandle === "@unboxcravings"
+            ? DEFAULT_STORE_SETTING.instagramHandle
+            : s.instagramHandle,
         updatedAt: s.updatedAt.toISOString(),
       };
     }

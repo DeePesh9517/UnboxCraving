@@ -143,7 +143,7 @@ model StoreSetting {
   tagline           String   @default("Unwrap. Indulge. Repeat. — Handcrafted Happiness, Baked Fresh Daily")
   logoUrl           String?  @default("/images/logo.png")
   whatsappNumber    String   @default("917349091461")
-  instagramHandle   String   @default("@unboxcravings")
+  instagramHandle   String   @default("@_meenus_kitchen_")
   announcementText  String   @default("100% Pure Eggless Bakery! Freshly baked to order • Same-day delivery on signature cakes ordered before 2 PM.")
   storeAddress      String   @default("")
   storeHours        String   @default("Tue - Sun: 10:00 AM - 9:00 PM")
