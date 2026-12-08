@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="66%">
+      <stop offset="0%" stop-color="#FFF5F8"/>
+      <stop offset="55%" stop-color="#FFE6EE"/>
+      <stop offset="100%" stop-color="#DFF7EE"/>
+    </radialGradient>
+    <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B93"/>
+      <stop offset="100%" stop-color="#FF4075"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD447"/>
+      <stop offset="100%" stop-color="#FFB000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="140" cy="170" r="95" fill="#7C5CFF" opacity="0.13"/>
+  <circle cx="670" cy="180" r="105" fill="#FFB800" opacity="0.18"/>
+  <circle cx="660" cy="650" r="115" fill="#22C58B" opacity="0.18"/>
+  <!-- Shadow -->
+  <ellipse cx="400" cy="652" rx="255" ry="38" fill="#D98BA3" opacity="0.32"/>
+  <!-- Open Box Back & Interior -->
+  <rect x="175" y="290" width="450" height="190" rx="22" fill="#FFFDF9" stroke="#FF85A6" stroke-width="6"/>
+  <!-- Treats Inside Box -->
+  <!-- Macarons stack -->
+  <g>
+    <rect x="210" y="335" width="94" height="26" rx="13" fill="#7C5CFF"/>
+    <rect x="214" y="357" width="86" height="10" rx="5" fill="#FFF0F5"/>
+    <rect x="210" y="365" width="94" height="24" rx="12" fill="#6A4AE8"/>
+
+    <rect x="220" y="286" width="94" height="26" rx="13" fill="#22C58B"/>
+    <rect x="224" y="308" width="86" height="10" rx="5" fill="#FFFDF7"/>
+    <rect x="220" y="316" width="94" height="24" rx="12" fill="#17A370"/>
+  </g>
+  <!-- Mini Cake Jar -->
+  <g>
+    <rect x="342" y="256" width="116" height="150" rx="24" fill="#FFFFFF" stroke="#FFD0DE" stroke-width="5"/>
+    <rect x="352" y="356" width="96" height="36" rx="8" fill="#5A2816"/>
+    <rect x="352" y="328" width="96" height="28" rx="6" fill="#FF85A6"/>
+    <rect x="352" y="302" width="96" height="26" rx="6" fill="#FFF5D6"/>
+    <rect x="352" y="274" width="96" height="28" rx="8" fill="#FF4D79"/>
+    <rect x="336" y="242" width="128" height="24" rx="10" fill="#FFB800"/>
+  </g>
+  <!-- Cookies & Brownies -->
+  <g>
+    <circle cx="535" cy="316" r="46" fill="#D98B45" stroke="#B56B2A" stroke-width="4"/>
+    <circle cx="520" cy="302" r="7" fill="#3B1A0D"/>
+    <circle cx="548" cy="308" r="8" fill="#3B1A0D"/>
+    <circle cx="532" cy="332" r="7" fill="#3B1A0D"/>
+    <circle cx="554" cy="330" r="6" fill="#3B1A0D"/>
+    <rect x="492" y="346" width="102" height="58" rx="12" fill="#462012"/>
+  </g>
+  <!-- Box Front Panel -->
+  <rect x="160" y="396" width="480" height="240" rx="28" fill="url(#boxFront)"/>
+  <!-- Vertical Ribbon -->
+  <rect x="368" y="396" width="64" height="240" fill="url(#ribbon)"/>
+  <!-- Ribbon Bow -->
+  <path d="M400 412 C340 345 270 398 338 438 C368 454 394 428 400 412 Z" fill="#FFD447" stroke="#E59B00" stroke-width="4"/>
+  <path d="M400 412 C460 345 530 398 462 438 C432 454 406 428 400 412 Z" fill="#FFD447" stroke="#E59B00" stroke-width="4"/>
+  <circle cx="400" cy="414" r="20" fill="#FFB000" stroke="#FFF3C4" stroke-width="4"/>
+  <!-- Confetti -->
+  <g>
+    <circle cx="195" cy="215" r="9" fill="#FF4D79"/>
+    <circle cx="605" cy="220" r="10" fill="#22C58B"/>
+    <rect x="275" y="192" width="16" height="16" rx="4" transform="rotate(24 275 192)" fill="#FFB800"/>
+    <rect x="520" y="190" width="16" height="16" rx="4" transform="rotate(-18 520 190)" fill="#7C5CFF"/>
+  </g>
+</svg>

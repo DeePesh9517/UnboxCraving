@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Fredoka", ui-rounded, "Segoe UI Rounded", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFFBF5;
+  --color-blush: #FFF0F5;
+  --color-cocoa: #2D1610;
+  --color-mocha: #6E4E44;
+  --color-berry: #FF3B74;
+  --color-coral: #FF7A59;
+  --color-mango: #FFB800;
+  --color-mint: #14B884;
+  --color-lavender: #7C5CFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFBF5;
+    color: #2D1610;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFBF5;
+    color: #2D1610;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bg-bakery-dots {
+  background-image: radial-gradient(rgba(255, 59, 116, 0.12) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

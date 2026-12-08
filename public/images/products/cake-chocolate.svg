@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFF5E4"/>
+      <stop offset="100%" stop-color="#FFDCC4"/>
+    </radialGradient>
+    <linearGradient id="cakeBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E1F14"/>
+      <stop offset="45%" stop-color="#5B2D1B"/>
+      <stop offset="100%" stop-color="#2E140B"/>
+    </linearGradient>
+    <linearGradient id="ganache" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B1108"/>
+      <stop offset="100%" stop-color="#190803"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="50%" stop-color="#FFB800"/>
+      <stop offset="100%" stop-color="#D48400"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="140" cy="140" r="95" fill="#FF4D79" opacity="0.12"/>
+  <circle cx="680" cy="170" r="120" fill="#FFB800" opacity="0.18"/>
+  <circle cx="640" cy="670" r="110" fill="#FF7A59" opacity="0.14"/>
+  <!-- Cake Stand -->
+  <ellipse cx="400" cy="642" rx="220" ry="38" fill="#E6B89C" opacity="0.45"/>
+  <rect x="366" y="572" width="68" height="65" rx="14" fill="#FFFDF9" stroke="#F0D8C8" stroke-width="4"/>
+  <ellipse cx="400" cy="634" rx="125" ry="24" fill="#FFFDF9" stroke="#F0D8C8" stroke-width="4"/>
+  <ellipse cx="400" cy="566" rx="235" ry="44" fill="#FFFFFF" stroke="#F0D8C8" stroke-width="5"/>
+  <!-- Cake Cylinder -->
+  <ellipse cx="400" cy="548" rx="176" ry="38" fill="#2B1108"/>
+  <rect x="224" y="340" width="352" height="208" fill="url(#cakeBody)"/>
+  <!-- Creamy middle layer accent -->
+  <path d="M224 440 Q400 472 576 440 L576 456 Q400 488 224 456 Z" fill="#8B4A2B" opacity="0.7"/>
+  <!-- Top Surface & Glossy Ganache Drip -->
+  <ellipse cx="400" cy="340" rx="176" ry="42" fill="#3B1A0E"/>
+  <path d="M224 340 L224 415 Q242 435 256 410 Q270 385 284 445 Q298 480 314 440 Q328 400 348 420 Q364 440 378 485 Q394 515 410 475 Q424 425 446 445 Q466 465 480 420 Q494 395 512 455 Q526 480 542 430 Q556 395 576 418 L576 340 Z" fill="url(#ganache)"/>
+  <ellipse cx="400" cy="336" rx="172" ry="39" fill="url(#ganache)"/>
+  <!-- Shine -->
+  <ellipse cx="345" cy="326" rx="75" ry="12" fill="#FFFFFF" opacity="0.16"/>
+  <!-- Truffle balls & curls -->
+  <g>
+    <circle cx="315" cy="316" r="24" fill="#4A2112"/>
+    <circle cx="308" cy="308" r="7" fill="#FFFFFF" opacity="0.22"/>
+    <circle cx="368" cy="305" r="26" fill="#36160B"/>
+    <circle cx="360" cy="297" r="8" fill="#FFFFFF" opacity="0.2"/>
+    <circle cx="430" cy="306" r="26" fill="#4A2112"/>
+    <circle cx="423" cy="298" r="8" fill="#FFFFFF" opacity="0.22"/>
+    <circle cx="485" cy="318" r="23" fill="#36160B"/>
+    <circle cx="478" cy="310" r="6" fill="#FFFFFF" opacity="0.2"/>
+    <circle cx="400" cy="285" r="28" fill="#2A0F06"/>
+    <circle cx="391" cy="276" r="9" fill="#FFFFFF" opacity="0.24"/>
+  </g>
+  <!-- Chocolate Shards -->
+  <polygon points="340,295 365,205 405,270" fill="#240D05" stroke="#5A2B18" stroke-width="3"/>
+  <polygon points="410,285 462,210 475,290" fill="#3D1A0D" stroke="#6B3721" stroke-width="3"/>
+  <!-- Gold Leaf Accents -->
+  <polygon points="384,262 406,246 416,274 392,282" fill="url(#gold)"/>
+  <polygon points="315,305 330,298 334,316 318,320" fill="url(#gold)"/>
+  <polygon points="468,314 484,306 490,322 472,326" fill="url(#gold)"/>
+  <!-- Sparkles -->
+  <g fill="#FFB800">
+    <circle cx="210" cy="255" r="7"/>
+    <circle cx="595" cy="260" r="9"/>
+    <circle cx="620" cy="355" r="6"/>
+    <circle cx="190" cy="400" r="5"/>
+  </g>
+</svg>

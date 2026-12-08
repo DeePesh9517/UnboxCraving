@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="100%" stop-color="#FDE2C4"/>
+    </radialGradient>
+    <linearGradient id="biscoff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97724"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="cheese" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5E4C3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="160" cy="160" r="105" fill="#FFB800" opacity="0.18"/>
+  <circle cx="650" cy="625" r="120" fill="#FF7A59" opacity="0.15"/>
+  <!-- Stand -->
+  <ellipse cx="400" cy="615" rx="235" ry="44" fill="#E4B788" opacity="0.35"/>
+  <ellipse cx="400" cy="585" rx="235" ry="45" fill="#FFFFFF" stroke="#EED2B5" stroke-width="5"/>
+  <!-- Biscuit Base Crust -->
+  <ellipse cx="400" cy="560" rx="180" ry="38" fill="#A14E12"/>
+  <rect x="220" y="518" width="360" height="42" fill="#B85D19"/>
+  <!-- Creamy Cheesecake Body -->
+  <rect x="220" y="365" width="360" height="156" fill="url(#cheese)"/>
+  <!-- Biscoff Caramel Top & Drips -->
+  <path d="M220 365 L220 422 Q242 454 260 416 Q280 390 296 462 Q314 494 334 432 Q352 398 372 446 Q392 486 410 430 Q430 392 452 465 Q470 492 490 428 Q510 396 530 448 Q550 472 570 418 L580 418 L580 365 Z" fill="url(#biscoff)"/>
+  <ellipse cx="400" cy="362" rx="180" ry="42" fill="url(#biscoff)"/>
+  <!-- Biscuit Crumble Ring -->
+  <g fill="#7C3409" opacity="0.55">
+    <circle cx="275" cy="365" r="6"/><circle cx="295" cy="378" r="5"/><circle cx="325" cy="388" r="6"/>
+    <circle cx="472" cy="386" r="6"/><circle cx="505" cy="376" r="5"/><circle cx="526" cy="362" r="6"/>
+  </g>
+  <!-- Whipped Cream Swirls -->
+  <g fill="#FFFDF8" stroke="#F1DEC4" stroke-width="3">
+    <circle cx="315" cy="336" r="26"/><circle cx="315" cy="322" r="15"/>
+    <circle cx="400" cy="322" r="28"/><circle cx="400" cy="306" r="16"/>
+    <circle cx="485" cy="336" r="26"/><circle cx="485" cy="322" r="15"/>
+  </g>
+  <!-- Caramelized Spiced Biscuits tucked on top -->
+  <rect x="366" y="232" width="68" height="92" rx="10" transform="rotate(-14 400 280)" fill="#C96A1B" stroke="#8C4208" stroke-width="4"/>
+  <rect x="378" y="244" width="44" height="68" rx="6" transform="rotate(-14 400 280)" fill="none" stroke="#F6C38E" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="430" y="255" width="60" height="82" rx="10" transform="rotate(18 460 296)" fill="#B85C12" stroke="#7A3706" stroke-width="4"/>
+</svg>

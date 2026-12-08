@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFFBE6"/>
+      <stop offset="100%" stop-color="#FFE08A"/>
+    </radialGradient>
+    <linearGradient id="sponge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE184"/>
+      <stop offset="50%" stop-color="#FFF1B8"/>
+      <stop offset="100%" stop-color="#F7C948"/>
+    </linearGradient>
+    <linearGradient id="mangoGlaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFAE00"/>
+      <stop offset="100%" stop-color="#FF7B00"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="145" cy="165" r="105" fill="#FF9F1C" opacity="0.18"/>
+  <circle cx="660" cy="620" r="125" fill="#22C58B" opacity="0.15"/>
+  <!-- Stand -->
+  <ellipse cx="400" cy="645" rx="225" ry="38" fill="#E6A835" opacity="0.32"/>
+  <ellipse cx="400" cy="575" rx="232" ry="44" fill="#FFFFFF" stroke="#F8DF9C" stroke-width="5"/>
+  <!-- Cake Body -->
+  <ellipse cx="400" cy="555" rx="176" ry="38" fill="#F2BE38"/>
+  <rect x="224" y="345" width="352" height="210" fill="url(#sponge)"/>
+  <!-- Whipped cream piped base pearls -->
+  <g fill="#FFFDF7" stroke="#FBE7B2" stroke-width="2">
+    <circle cx="242" cy="554" r="18"/><circle cx="274" cy="566" r="18"/><circle cx="308" cy="574" r="18"/>
+    <circle cx="344" cy="580" r="18"/><circle cx="382" cy="583" r="18"/><circle cx="420" cy="583" r="18"/>
+    <circle cx="458" cy="580" r="18"/><circle cx="494" cy="574" r="18"/><circle cx="528" cy="566" r="18"/>
+    <circle cx="558" cy="554" r="18"/>
+  </g>
+  <!-- Mango Glaze Drip -->
+  <path d="M224 345 L224 410 Q242 440 260 408 Q280 382 296 452 Q314 480 330 432 Q348 395 370 436 Q390 475 408 424 Q426 385 446 462 Q466 490 484 425 Q504 395 524 445 Q544 468 560 412 L576 412 L576 345 Z" fill="url(#mangoGlaze)"/>
+  <ellipse cx="400" cy="342" rx="175" ry="40" fill="url(#mangoGlaze)"/>
+  <!-- Fresh Mango Rosettes -->
+  <g>
+    <circle cx="330" cy="318" r="42" fill="#FF9500"/>
+    <path d="M302 318 Q330 284 358 318 Q330 346 302 318 Z" fill="#FFBC1F"/>
+    <circle cx="330" cy="316" r="14" fill="#FFE066"/>
+
+    <circle cx="466" cy="318" r="42" fill="#FF9500"/>
+    <path d="M438 318 Q466 284 494 318 Q466 346 438 318 Z" fill="#FFBC1F"/>
+    <circle cx="466" cy="316" r="14" fill="#FFE066"/>
+
+    <circle cx="400" cy="292" r="52" fill="#FF8C00"/>
+    <path d="M362 292 Q400 248 438 292 Q400 328 362 292 Z" fill="#FFB703"/>
+    <path d="M376 290 Q400 264 424 290 Q400 314 376 290 Z" fill="#FFD447"/>
+    <circle cx="400" cy="288" r="14" fill="#FFF0A6"/>
+  </g>
+  <!-- Fresh Mint Leaves -->
+  <path d="M305 280 Q260 232 292 222 Q330 240 318 282 Z" fill="#22C58B"/>
+  <path d="M488 280 Q536 232 504 222 Q466 240 478 282 Z" fill="#17A370"/>
+  <path d="M412 246 Q442 204 460 222 Q445 256 416 254 Z" fill="#22C58B"/>
+</svg>

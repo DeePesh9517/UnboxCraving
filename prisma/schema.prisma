@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id                   String   @id @default(cuid())
+  slug                 String   @unique
+  name                 String
+  category             String
+  description          String
+  shortTag             String?
+  basePrice            Int
+  imageUrl             String
+  egglessAvailable     Boolean  @default(true)
+  eggAvailable         Boolean  @default(true)
+  customMessageAllowed Boolean  @default(true)
+  variants             Json
+  flavors              Json
+  isFeatured           Boolean  @default(false)
+  isAvailable          Boolean  @default(true)
+  sortOrder            Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([category])
+  @@index([isAvailable, sortOrder])
+}
+
+model Customer {
+  id          String    @id @default(cuid())
+  name        String
+  phone       String    @unique
+  email       String?
+  address     String?
+  notes       String?
+  totalOrders Int       @default(0)
+  totalSpent  Int       @default(0)
+  lastOrderAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  orders    Order[]
+  inquiries Inquiry[]
+
+  @@index([createdAt])
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderCode       String      @unique
+  customerId      String
+  customer        Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerName    String
+  customerPhone   String
+  customerEmail   String?
+  fulfillmentType String      @default("DELIVERY")
+  deliveryAddress String?
+  deliveryDate    String
+  deliverySlot    String
+  specialNotes    String?
+  subtotal        Int
+  deliveryFee     Int         @default(0)
+  totalAmount     Int
+  status          String      @default("PENDING_CONFIRMATION")
+  whatsappSent    Boolean     @default(true)
+  adminNotes      String?
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([customerPhone])
+}
+
+model OrderItem {
+  id           String  @id @default(cuid())
+  orderId      String
+  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  productName  String
+  variantLabel String
+  dietary      String  @default("Eggless")
+  flavor       String?
+  cakeMessage  String?
+  unitPrice    Int
+  quantity     Int
+  lineTotal    Int
+}
+
+model Inquiry {
+  id               String    @id @default(cuid())
+  customerId       String?
+  customer         Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  name             String
+  phone            String
+  email            String?
+  occasion         String
+  eventDate        String?
+  servings         String?
+  flavorPreference String?
+  dietary          String    @default("Eggless")
+  budget           String?
+  message          String
+  status           String    @default("NEW")
+  createdAt        DateTime  @default(now())
+
+  @@index([status, createdAt])
+}
+
+model VisitorLog {
+  id         String   @id @default(cuid())
+  sessionId  String
+  path       String
+  deviceType String
+  browser    String
+  referrer   String?
+  screenSize String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([sessionId])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("OWNER")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model StoreSetting {
+  id                String   @id @default("default")
+  storeName         String   @default("Unbox Craving")
+  tagline           String   @default("Handcrafted Happiness, Unboxed Fresh Daily")
+  logoUrl           String?
+  whatsappNumber    String   @default("919876543210")
+  instagramHandle   String   @default("@unboxcraving")
+  announcementText  String   @default("Freshly baked to order! Same-day delivery on signature cakes ordered before 2 PM.")
+  storeAddress      String   @default("14 Blossom Lane, Indiranagar, Bengaluru 560038")
+  storeHours        String   @default("Tue - Sun: 10:00 AM - 9:00 PM")
+  deliveryFee       Int      @default(79)
+  freeDeliveryAbove Int      @default(1499)
+  updatedAt         DateTime @updatedAt
+}
