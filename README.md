@@ -41,6 +41,16 @@ Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin
    *(The app also auto-bootstraps default settings, admin user, and starter products on first request if the tables are empty.)*
 5. When ready, add your **Custom Domain** under Vercel -> Project Settings -> Domains.
 
-## Replacing the Placeholder Logo Later
+## Continuous Integration & Automatic Vercel Redeployment
+
+Every push or pull request to `main` automatically runs [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml):
+1. **CI (`ci` job):** Runs `npm ci`, `prisma validate`, `prisma generate`, `tsc --noEmit`, and `npm run build`.
+2. **CD (`deploy` job on `main`):** Supports three ways to auto-redeploy Vercel on every push:
+   - **Built-in Vercel Git Integration (Zero Setup):** Once `DeePesh9517/UnboxCraving` is imported in Vercel, `vercel.json` enables automatic production redeploys on every push to `main` (and preview URLs on PRs).
+   - **CI-Gated Deploy Hook (Recommended if you only want Vercel to deploy after CI passes):** In Vercel → Project Settings → Git → **Deploy Hooks**, create a hook for `main`, disable automatic Git deploys (optional), and save the URL as `VERCEL_DEPLOY_HOOK_URL` in GitHub → Settings → Secrets and variables → Actions.
+   - **Full Vercel CLI Deploy from Actions:** Add `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` as GitHub Actions secrets.
+   - **Automatic Prisma Schema Sync (Optional):** Add `DATABASE_URL` as a GitHub Actions secret to automatically run `npx prisma db push` whenever you update `prisma/schema.prisma`.
+
+## Replacing the Logo Later
 
 - Drop your logo file into `public/logo.png` (or host it anywhere), then open **Admin Panel -> Settings**, set **Custom Logo URL** to `/logo.png`, and click **Save Store Settings**.
