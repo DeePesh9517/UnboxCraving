@@ -23,9 +23,7 @@ export function ProductModal({
   };
 
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
-  const [dietary, setDietary] = useState<"Eggless" | "With Egg">(
-    product.egglessAvailable ? "Eggless" : "With Egg"
-  );
+  const [dietary] = useState<"Eggless">("Eggless");
   const [flavor, setFlavor] = useState(product.flavors[0] || "Signature Classic");
   const [cakeMessage, setCakeMessage] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -148,44 +146,14 @@ export function ProductModal({
               </div>
             </div>
 
-            {/* Dietary Preference */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#8E6254] mb-2">
-                2. Dietary Preference
-              </label>
-              <div className="flex gap-2.5">
-                {product.egglessAvailable && (
-                  <button
-                    type="button"
-                    onClick={() => setDietary("Eggless")}
-                    className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 py-2.5 px-3 text-sm font-bold transition ${
-                      dietary === "Eggless"
-                        ? "border-[#14B884] bg-emerald-50 text-emerald-800 shadow-sm"
-                        : "border-orange-100 bg-white text-[#6E4E44]"
-                    }`}
-                  >
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm border-2 border-[#14B884]">
-                      <span className="h-2 w-2 rounded-full bg-[#14B884]" />
-                    </span>
-                    100% Eggless
-                  </button>
-                )}
-                {product.eggAvailable && (
-                  <button
-                    type="button"
-                    onClick={() => setDietary("With Egg")}
-                    className={`flex-1 flex items-center justify-center gap-2 rounded-2xl border-2 py-2.5 px-3 text-sm font-bold transition ${
-                      dietary === "With Egg"
-                        ? "border-amber-500 bg-amber-50 text-amber-900 shadow-sm"
-                        : "border-orange-100 bg-white text-[#6E4E44]"
-                    }`}
-                  >
-                    <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm border-2 border-amber-600">
-                      <span className="h-2 w-2 rounded-full bg-amber-600" />
-                    </span>
-                    With Egg
-                  </button>
-                )}
+            {/* 100% Eggless Kitchen Guarantee */}
+            <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-3.5 py-2.5">
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border-2 border-[#14B884] bg-white">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#14B884]" />
+              </span>
+              <div className="text-xs leading-snug text-emerald-900">
+                <strong className="font-extrabold">100% Pure Eggless</strong> — Baked
+                fresh in Meenu&apos;s dedicated egg-free kitchen.
               </div>
             </div>
 
@@ -193,7 +161,7 @@ export function ProductModal({
             {product.flavors.length > 0 && (
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#8E6254] mb-2">
-                  3. Select Flavor Profile
+                  2. Select Flavor Profile
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {product.flavors.map((fl) => {

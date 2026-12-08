@@ -8,7 +8,7 @@ export const DEFAULT_STORE_SETTING: Omit<StoreSetting, "updatedAt"> = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
   instagramHandle: "@unboxcravings",
   announcementText:
-    "Freshly baked to order! Same-day delivery on signature cakes ordered before 2 PM • Free delivery above ₹1,499",
+    "100% Pure Eggless Bakery! Freshly baked to order • Same-day delivery on signature cakes ordered before 2 PM • Free delivery above ₹1,499",
   storeAddress: "14 Blossom Lane, Indiranagar, Bengaluru 560038",
   storeHours: "Tue – Sun: 10:00 AM – 9:00 PM",
   deliveryFee: 79,
@@ -26,7 +26,7 @@ export const PLACEHOLDER_PRODUCTS: Omit<Product, "id" | "createdAt" | "updatedAt
     basePrice: 849,
     imageUrl: "/images/products/cake-berry.jpg",
     egglessAvailable: true,
-    eggAvailable: true,
+    eggAvailable: false,
     customMessageAllowed: true,
     variants: [
       { label: "500g (Serves 4-6)", weight: "500g", price: 849 },
@@ -48,7 +48,7 @@ export const PLACEHOLDER_PRODUCTS: Omit<Product, "id" | "createdAt" | "updatedAt
     basePrice: 899,
     imageUrl: "/images/products/cake-chocolate.svg",
     egglessAvailable: true,
-    eggAvailable: true,
+    eggAvailable: false,
     customMessageAllowed: true,
     variants: [
       { label: "500g (Serves 4-6)", weight: "500g", price: 899 },
@@ -70,7 +70,7 @@ export const PLACEHOLDER_PRODUCTS: Omit<Product, "id" | "createdAt" | "updatedAt
     basePrice: 799,
     imageUrl: "/images/products/cake-mango.svg",
     egglessAvailable: true,
-    eggAvailable: true,
+    eggAvailable: false,
     customMessageAllowed: true,
     variants: [
       { label: "500g (Serves 4-6)", weight: "500g", price: 799 },
@@ -113,7 +113,7 @@ export const PLACEHOLDER_PRODUCTS: Omit<Product, "id" | "createdAt" | "updatedAt
     basePrice: 499,
     imageUrl: "/images/products/cupcakes-box.jpg",
     egglessAvailable: true,
-    eggAvailable: true,
+    eggAvailable: false,
     customMessageAllowed: true,
     variants: [
       { label: "Box of 4 Cupcakes", weight: "4 pcs", price: 499 },

@@ -11,7 +11,6 @@ export function CustomOrderSection() {
   const [eventDate, setEventDate] = useState("");
   const [servings, setServings] = useState("15-20 guests");
   const [flavorPreference, setFlavorPreference] = useState("");
-  const [dietary, setDietary] = useState<"Eggless" | "With Egg">("Eggless");
   const [budget, setBudget] = useState("₹2,000 – ₹4,000");
   const [message, setMessage] = useState("");
 
@@ -35,7 +34,7 @@ export function CustomOrderSection() {
           eventDate: eventDate || undefined,
           servings,
           flavorPreference: flavorPreference || undefined,
-          dietary,
+          dietary: "Eggless",
           budget,
           message,
         }),
@@ -71,7 +70,7 @@ export function CustomOrderSection() {
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3.5 py-1 text-xs font-bold">
                 <Sparkles className="h-3.5 w-3.5" />
-                Bespoke Creations
+                100% Eggless Bespoke Creations
               </span>
               <h2 className="font-display mt-4 text-3xl sm:text-4xl font-bold leading-tight">
                 Dreaming of a Custom Theme Cake or Party Hamper?
@@ -79,21 +78,21 @@ export function CustomOrderSection() {
               <p className="mt-4 text-sm sm:text-base text-white/90 leading-relaxed">
                 Multi-tier birthday centerpieces, pastel baby shower dessert tables,
                 wedding cakes, or corporate gifting boxes — tell us your vision and our
-                pastry chefs will craft it fresh!
+                100% egg-free kitchen will craft it fresh!
               </p>
 
               <div className="mt-7 space-y-3 text-sm font-semibold">
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20">
-                    <Cake className="h-4 w-4" />
+                    <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  Custom colours, toppers &amp; edible art
+                  100% Pure Eggless Kitchen — zero eggs ever used
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20">
-                    <CheckCircle2 className="h-4 w-4" />
+                    <Cake className="h-4 w-4" />
                   </span>
-                  100% Eggless &amp; low-sugar options available
+                  Custom colours, toppers &amp; edible art
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20">
@@ -120,8 +119,8 @@ export function CustomOrderSection() {
                   Custom Request Received!
                 </h3>
                 <p className="mt-2 max-w-md text-sm text-[#6E4E44]">
-                  We&apos;ve saved your custom cake inquiry. Want an even faster reply
-                  or to share reference photos? Chat with us on WhatsApp now!
+                  We&apos;ve saved your custom eggless cake inquiry. Want an even faster
+                  reply or to share reference photos? Chat with us on WhatsApp now!
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <a
@@ -144,9 +143,16 @@ export function CustomOrderSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="font-display text-2xl font-bold text-[#2D1610]">
-                  Tell Us About Your Celebration
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold text-[#2D1610]">
+                    Tell Us About Your Celebration
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-800">
+                    <span className="h-2 w-2 rounded-full bg-[#14B884]" />
+                    100% Eggless
+                  </span>
+                </div>
+
                 {error && (
                   <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs font-semibold text-rose-700">
                     {error}
@@ -181,7 +187,7 @@ export function CustomOrderSection() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label className="block text-xs font-bold text-[#6E4E44] mb-1">
                       Occasion *
@@ -189,7 +195,7 @@ export function CustomOrderSection() {
                     <select
                       value={occasion}
                       onChange={(e) => setOccasion(e.target.value)}
-                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
+                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
                     >
                       <option>Birthday Celebration</option>
                       <option>Anniversary / Wedding</option>
@@ -207,23 +213,8 @@ export function CustomOrderSection() {
                       type="date"
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
+                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
                     />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#6E4E44] mb-1">
-                      Dietary
-                    </label>
-                    <select
-                      value={dietary}
-                      onChange={(e) =>
-                        setDietary(e.target.value as "Eggless" | "With Egg")
-                      }
-                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
-                    >
-                      <option value="Eggless">100% Eggless</option>
-                      <option value="With Egg">With Egg</option>
-                    </select>
                   </div>
                 </div>
 
@@ -257,7 +248,7 @@ export function CustomOrderSection() {
                     <select
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
+                      className="w-full rounded-xl border-2 border-orange-100 bg-white px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
                     >
                       <option>Under ₹2,000</option>
                       <option>₹2,000 – ₹4,000</option>

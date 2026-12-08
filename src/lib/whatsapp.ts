@@ -25,7 +25,7 @@ export function buildOrderWhatsAppPayload(
     .map((item, idx) => {
       const details = [
         item.variantLabel,
-        item.dietary,
+        "100% Eggless",
         item.flavor ? `Flavor: ${item.flavor}` : null,
       ]
         .filter(Boolean)

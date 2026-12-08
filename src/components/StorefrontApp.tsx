@@ -51,7 +51,6 @@ export function StorefrontApp({
   const [products] = useState<Product[]>(initialProducts);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [egglessOnly, setEgglessOnly] = useState(false);
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">(
     "featured"
   );
@@ -109,9 +108,7 @@ export function StorefrontApp({
       weight: "500g",
       price: product.basePrice,
     };
-    const dietary: "Eggless" | "With Egg" = product.egglessAvailable
-      ? "Eggless"
-      : "With Egg";
+    const dietary: "Eggless" = "Eggless";
     const flavor = product.flavors[0] || "Signature";
     handleAddToCart({
       cartKey: [product.id, v.label, dietary, flavor, ""].join("__"),
@@ -148,7 +145,6 @@ export function StorefrontApp({
       .filter((p) =>
         selectedCategory === "All" ? true : p.category === selectedCategory
       )
-      .filter((p) => (egglessOnly ? p.egglessAvailable : true))
       .filter((p) =>
         q
           ? p.name.toLowerCase().includes(q) ||
@@ -162,7 +158,7 @@ export function StorefrontApp({
         if (sortBy === "price-desc") return b.basePrice - a.basePrice;
         return Number(b.isFeatured) - Number(a.isFeatured) || a.sortOrder - b.sortOrder;
       });
-  }, [products, selectedCategory, egglessOnly, searchQuery, sortBy]);
+  }, [products, selectedCategory, searchQuery, sortBy]);
 
   const totalCartQty = useMemo(
     () => cartItems.reduce((s, i) => s + i.quantity, 0),
@@ -274,23 +270,28 @@ export function StorefrontApp({
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
             {/* Hero Copy */}
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-white/90 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#FF2E6B] shadow-sm">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-[#14B884] animate-pulse" />
-                Freshly Baked Daily • 100% Eggless Options
+              <div className="inline-flex items-center gap-2 rounded-full border-2 border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-800 shadow-sm">
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm border-2 border-[#14B884] bg-white">
+                  <span className="h-2 w-2 rounded-full bg-[#14B884]" />
+                </span>
+                100% Pure Eggless Bakery • Freshly Baked Daily
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#2D1610]">
-                Unbox Pure{" "}
+                100% Eggless,{" "}
                 <span className="bg-gradient-to-r from-[#FF3B74] via-[#FF7A59] to-[#FFB800] bg-clip-text text-transparent">
-                  Sweet Joy
+                  Pure Sweet Joy
                 </span>{" "}
                 in Every Bite!
               </h1>
 
               <p className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg leading-relaxed text-[#6E4E44]">
-                {settings.tagline}. Browse our colourful handcrafted celebration
-                cakes, Korean bento cakes, cupcakes, fudgy brownies &amp; gift
-                hampers — customize your box and confirm instantly on WhatsApp!
+                {settings.tagline}. Every single celebration cake, Korean bento
+                cake, cupcake, brownie &amp; gift hamper is crafted in our{" "}
+                <strong className="text-emerald-700">
+                  100% egg-free kitchen
+                </strong>{" "}
+                — customize your box and confirm instantly on WhatsApp!
               </p>
 
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
@@ -312,12 +313,20 @@ export function StorefrontApp({
 
               {/* Trust Badges */}
               <div className="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0">
+                <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 p-3 text-center shadow-sm">
+                  <span className="font-display block text-lg sm:text-xl font-bold text-[#14B884]">
+                    100% Eggless
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-900">
+                    Pure Veg Kitchen
+                  </span>
+                </div>
                 <div className="rounded-2xl bg-white/90 border border-pink-100 p-3 text-center shadow-sm">
                   <span className="font-display block text-lg sm:text-xl font-bold text-[#FF3B74]">
-                    100%
+                    Baked Fresh
                   </span>
                   <span className="text-[11px] font-semibold text-[#6E4E44]">
-                    Fresh Ingredients
+                    Zero Preservatives
                   </span>
                 </div>
                 <div className="rounded-2xl bg-white/90 border border-amber-100 p-3 text-center shadow-sm">
@@ -326,14 +335,6 @@ export function StorefrontApp({
                   </span>
                   <span className="text-[11px] font-semibold text-[#6E4E44]">
                     1-Tap Order Sync
-                  </span>
-                </div>
-                <div className="rounded-2xl bg-white/90 border border-emerald-100 p-3 text-center shadow-sm">
-                  <span className="font-display block text-lg sm:text-xl font-bold text-[#14B884]">
-                    Same Day
-                  </span>
-                  <span className="text-[11px] font-semibold text-[#6E4E44]">
-                    City Delivery
                   </span>
                 </div>
               </div>
@@ -353,16 +354,16 @@ export function StorefrontApp({
                 </div>
 
                 {/* Floating badge 1 */}
-                <div className="animate-float-slow absolute -left-3 sm:-left-6 top-8 rounded-2xl bg-white/95 backdrop-blur-md p-3 shadow-xl border border-pink-100 flex items-center gap-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF3B74] to-[#FF8A65] text-white">
+                <div className="animate-float-slow absolute -left-3 sm:-left-6 top-8 rounded-2xl bg-white/95 backdrop-blur-md p-3 shadow-xl border-2 border-emerald-200 flex items-center gap-2.5">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#14B884] to-[#0D9488] text-white">
                     <Heart className="h-5 w-5 fill-white" />
                   </span>
                   <div>
-                    <span className="block font-display text-sm font-bold text-[#2D1610]">
-                      Baked With Love
+                    <span className="block font-display text-sm font-bold text-emerald-900">
+                      100% Pure Eggless
                     </span>
                     <span className="block text-[11px] text-[#6E4E44]">
-                      Zero preservatives
+                      No eggs ever used
                     </span>
                   </div>
                 </div>
@@ -400,7 +401,7 @@ export function StorefrontApp({
                   Pick &amp; Customize
                 </h3>
                 <p className="mt-1 text-sm text-[#6E4E44]">
-                  Choose your cakes, weights (500g / 1 kg / 2 kg), Eggless or Egg,
+                  Choose your 100% eggless cakes, weights (500g / 1 kg / 2 kg),
                   flavors, and personalized cake message.
                 </p>
               </div>
@@ -444,21 +445,29 @@ export function StorefrontApp({
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFB800]/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#9A5B00]">
-                <Flame className="h-3.5 w-3.5" />
-                Fresh Out of the Oven
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFB800]/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#9A5B00]">
+                  <Flame className="h-3.5 w-3.5" />
+                  Fresh Out of the Oven
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-800">
+                  <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm border-2 border-[#14B884] bg-white">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#14B884]" />
+                  </span>
+                  All Treats 100% Eggless
+                </span>
+              </div>
               <h2 className="font-display mt-2 text-3xl sm:text-4xl font-bold text-[#2D1610]">
-                Explore Our Colourful Bakery Menu
+                Explore Our 100% Eggless Menu
               </h2>
               <p className="mt-1 text-sm sm:text-base text-[#6E4E44]">
-                Tap any treat to customize weight, flavor, eggless option &amp; cake message.
+                Tap any treat to customize weight, flavor &amp; cake message — every item is completely egg-free!
               </p>
             </div>
 
-            {/* Search + Eggless Filter + Sort */}
+            {/* Search + Sort */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative flex-1 sm:flex-none sm:w-60">
+              <div className="relative flex-1 sm:flex-none sm:w-64">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E6254]" />
                 <input
                   type="text"
@@ -468,21 +477,6 @@ export function StorefrontApp({
                   className="w-full rounded-2xl border-2 border-pink-100 bg-white pl-10 pr-4 py-2.5 text-sm text-[#2D1610] placeholder:text-[#B59287] focus:border-[#FF3B74] focus:outline-none"
                 />
               </div>
-
-              <button
-                type="button"
-                onClick={() => setEgglessOnly((v) => !v)}
-                className={`inline-flex items-center gap-2 rounded-2xl border-2 px-3.5 py-2.5 text-xs font-bold transition ${
-                  egglessOnly
-                    ? "border-[#14B884] bg-emerald-50 text-emerald-800 shadow-sm"
-                    : "border-pink-100 bg-white text-[#6E4E44] hover:border-emerald-300"
-                }`}
-              >
-                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-sm border-2 border-[#14B884]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#14B884]" />
-                </span>
-                Eggless Only
-              </button>
 
               <div className="relative">
                 <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8E6254]" />
@@ -540,7 +534,6 @@ export function StorefrontApp({
                 onClick={() => {
                   setSelectedCategory("All");
                   setSearchQuery("");
-                  setEgglessOnly(false);
                 }}
                 className="mt-4 rounded-2xl bg-[#FF3B74] px-5 py-2.5 text-sm font-bold text-white"
               >
@@ -572,15 +565,15 @@ export function StorefrontApp({
                       </span>
                     )}
 
-                    {product.egglessAvailable && (
-                      <span
-                        title="Eggless Available"
-                        className="absolute right-3 top-3 flex h-7 items-center gap-1 rounded-full bg-white/95 px-2.5 text-[10px] font-extrabold text-emerald-700 shadow-sm"
-                      >
-                        <span className="h-2 w-2 rounded-full bg-[#14B884]" />
-                        Eggless
+                    <span
+                      title="100% Pure Eggless"
+                      className="absolute right-3 top-3 flex h-7 items-center gap-1 rounded-full bg-white/95 px-2.5 text-[10px] font-extrabold text-emerald-700 shadow-sm border border-emerald-100"
+                    >
+                      <span className="inline-flex h-3 w-3 items-center justify-center rounded-[2px] border border-[#14B884]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#14B884]" />
                       </span>
-                    )}
+                      100% Eggless
+                    </span>
                   </div>
 
                   {/* Card details */}
@@ -659,8 +652,9 @@ export function StorefrontApp({
                 logoUrl={settings.logoUrl}
               />
               <p className="max-w-sm text-sm leading-relaxed text-[#6E4E44]">
-                {settings.tagline}. Handcrafted with Belgian chocolate, real fruit
-                compotes, and joyful colours for every celebration.
+                {settings.tagline}. A 100% pure eggless bakery crafting joyful
+                cakes, brownies &amp; hampers with Belgian chocolate and real
+                fruit compotes.
               </p>
               <div className="flex items-center gap-3 pt-1">
                 <a

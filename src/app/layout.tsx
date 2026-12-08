@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Unbox Cravings - by Meenu's Kitchen | Cakes & Bakery Treats",
+  title: "Unbox Cravings - by Meenu's Kitchen | 100% Eggless Cakes & Bakery",
   description:
-    "Unwrap. Indulge. Repeat. Explore freshly baked celebration cakes, bento cakes, gourmet cupcakes, fudgy brownies, cheesecakes, and gift hampers from Unbox Cravings - by Meenu's Kitchen. Order online and confirm instantly on WhatsApp!",
+    "Unwrap. Indulge. Repeat. A 100% pure eggless bakery crafting celebration cakes, Korean bento cakes, gourmet cupcakes, fudgy brownies, cheesecakes, and gift hampers. Order online and confirm instantly on WhatsApp!",
   keywords: [
     "Unbox Cravings",
     "Meenu's Kitchen",

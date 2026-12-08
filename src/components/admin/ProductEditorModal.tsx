@@ -35,12 +35,6 @@ export function ProductEditorModal({
   const [imageUrl, setImageUrl] = useState(
     product?.imageUrl || PRESET_IMAGES[0].url
   );
-  const [egglessAvailable, setEgglessAvailable] = useState(
-    product?.egglessAvailable ?? true
-  );
-  const [eggAvailable, setEggAvailable] = useState(
-    product?.eggAvailable ?? true
-  );
   const [customMessageAllowed, setCustomMessageAllowed] = useState(
     product?.customMessageAllowed ?? true
   );
@@ -126,8 +120,8 @@ export function ProductEditorModal({
           shortTag: shortTag.trim() || null,
           basePrice,
           imageUrl: imageUrl.trim(),
-          egglessAvailable,
-          eggAvailable,
+          egglessAvailable: true,
+          eggAvailable: false,
           customMessageAllowed,
           variants: validVariants,
           flavors,
@@ -369,7 +363,7 @@ export function ProductEditorModal({
           </div>
 
           {/* Toggles */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
             {[
               {
                 label: "Visible on Storefront",
@@ -380,16 +374,6 @@ export function ProductEditorModal({
                 label: "Featured Item",
                 checked: isFeatured,
                 onChange: setIsFeatured,
-              },
-              {
-                label: "Eggless Available",
-                checked: egglessAvailable,
-                onChange: setEgglessAvailable,
-              },
-              {
-                label: "With Egg Available",
-                checked: eggAvailable,
-                onChange: setEggAvailable,
               },
               {
                 label: "Allow Cake Message",
@@ -410,6 +394,10 @@ export function ProductEditorModal({
                 <span className="text-[#2D1610]">{toggle.label}</span>
               </label>
             ))}
+          </div>
+
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800">
+            All listings are automatically tagged as 100% Pure Eggless.
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-pink-100">
