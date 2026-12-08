@@ -1309,7 +1309,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                             whatsappNumber: e.target.value,
                           })
                         }
-                        placeholder="919876543210"
+                        placeholder="917349091461"
                         className="w-full rounded-xl border-2 border-emerald-200 bg-emerald-50/40 px-3.5 py-2.5 text-sm font-bold focus:border-[#25D366] focus:outline-none"
                       />
                     </div>

@@ -341,6 +341,10 @@ export async function getStoreSetting(): Promise<StoreSetting> {
     if (s) {
       return {
         ...s,
+        whatsappNumber:
+          s.whatsappNumber === "919876543210"
+            ? DEFAULT_STORE_SETTING.whatsappNumber
+            : s.whatsappNumber,
         updatedAt: s.updatedAt.toISOString(),
       };
     }

@@ -32,7 +32,7 @@ Open `http://localhost:3000` for the storefront and `http://localhost:3000/admin
    - `AUTH_SECRET` — any strong random 32+ character string
    - `ADMIN_EMAIL` — your owner admin email
    - `ADMIN_PASSWORD` — your strong initial admin password
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER` — business WhatsApp number with country code (e.g. `919876543210`)
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER` — business WhatsApp number with country code (e.g. `917349091461`)
 4. Push the Prisma schema to your PostgreSQL database (once):
    ```bash
    npx prisma db push
