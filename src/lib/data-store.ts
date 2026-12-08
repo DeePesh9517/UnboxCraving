@@ -79,7 +79,7 @@ function getDefaultAdminCredentials() {
   return {
     email: (process.env.ADMIN_EMAIL || "admin@unboxcraving.com").toLowerCase().trim(),
     password: process.env.ADMIN_PASSWORD || "UnboxAdmin123!",
-    name: "Unbox Craving Owner",
+    name: "Meenu's Kitchen Admin",
   };
 }
 

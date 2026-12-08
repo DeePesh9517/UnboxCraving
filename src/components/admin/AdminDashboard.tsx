@@ -302,7 +302,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `unbox-craving-customers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `unbox-cravings-customers-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -372,7 +372,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <BrandLogo
-              storeName={settings?.storeName || "Unbox Craving"}
+              storeName={settings?.storeName || "Unbox Cravings - by Meenu's Kitchen"}
               logoUrl={settings?.logoUrl}
               compact
             />
@@ -1211,7 +1211,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                             inq.phone
                           )}?text=${encodeURIComponent(
                             `Hi ${inq.name}! This is ${
-                              settings?.storeName || "Unbox Craving"
+                              settings?.storeName || "Unbox Cravings - by Meenu's Kitchen"
                             } replying to your custom ${inq.occasion} cake inquiry!`
                           )}`}
                           target="_blank"
@@ -1317,14 +1317,14 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
 
                   <div>
                     <label className="block text-xs font-bold text-[#6E4E44] mb-1">
-                      Custom Logo URL (Leave blank to show colourful placeholder logo)
+                      Custom Logo URL (Default: /images/logo.png)
                     </label>
                     <input
                       value={settings.logoUrl || ""}
                       onChange={(e) =>
                         setSettings({ ...settings, logoUrl: e.target.value })
                       }
-                      placeholder="/logo.png or https://..."
+                      placeholder="/images/logo.png or https://..."
                       className="w-full rounded-xl border-2 border-orange-100 px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
                     />
                   </div>

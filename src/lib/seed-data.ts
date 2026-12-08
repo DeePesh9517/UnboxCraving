@@ -2,11 +2,11 @@ import type { Product, StoreSetting, Customer, Order, Inquiry } from "@/types";
 
 export const DEFAULT_STORE_SETTING: Omit<StoreSetting, "updatedAt"> = {
   id: "default",
-  storeName: "Unbox Craving",
-  tagline: "Handcrafted Happiness, Unboxed Fresh Daily",
-  logoUrl: "",
+  storeName: "Unbox Cravings - by Meenu's Kitchen",
+  tagline: "Unwrap. Indulge. Repeat. — Handcrafted Happiness, Baked Fresh Daily",
+  logoUrl: "/images/logo.png",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210",
-  instagramHandle: "@unboxcraving",
+  instagramHandle: "@unboxcravings",
   announcementText:
     "Freshly baked to order! Same-day delivery on signature cakes ordered before 2 PM • Free delivery above ₹1,499",
   storeAddress: "14 Blossom Lane, Indiranagar, Bengaluru 560038",

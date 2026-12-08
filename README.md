@@ -1,6 +1,6 @@
-# Unbox Craving — Cakes & Bakery Web Application
+# Unbox Cravings - by Meenu's Kitchen — Cakes & Bakery Web Application
 
-A bright, colourful, mobile + desktop web application for **Unbox Craving**, featuring an interactive bakery catalog, customizable cake ordering, instant **WhatsApp order confirmation**, visitor & customer database, and a security-protected **Admin Studio** — built with Next.js App Router, Tailwind CSS, and Prisma ORM (PostgreSQL / Neon / Vercel Postgres).
+A bright, colourful, mobile + desktop web application for **Unbox Cravings - by Meenu's Kitchen**, featuring an interactive bakery catalog, customizable cake ordering, instant **WhatsApp order confirmation**, visitor & customer database, and a security-protected **Admin Studio** — built with Next.js App Router, Tailwind CSS, and Prisma ORM (PostgreSQL / Neon / Vercel Postgres).
 
 ## Features
 

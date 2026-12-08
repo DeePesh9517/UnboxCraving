@@ -19,7 +19,7 @@ export function sanitizePhoneForWhatsApp(rawPhone: string): string {
 export function buildOrderWhatsAppPayload(
   order: Order,
   businessWhatsAppNumber: string,
-  storeName = "Unbox Craving"
+  storeName = "Unbox Cravings - by Meenu's Kitchen"
 ): { url: string; message: string } {
   const itemsBlock = order.items
     .map((item, idx) => {
@@ -72,7 +72,7 @@ export function buildOrderWhatsAppPayload(
 
 export function buildAdminFollowUpWhatsAppUrl(
   order: Order,
-  storeName = "Unbox Craving"
+  storeName = "Unbox Cravings - by Meenu's Kitchen"
 ): string {
   const customerPhone = sanitizePhoneForWhatsApp(order.customerPhone);
   const statusHint: Record<Order["status"], string> = {
@@ -100,7 +100,7 @@ export function buildAdminFollowUpWhatsAppUrl(
 export function buildCustomInquiryWhatsAppUrl(
   inquiry: Inquiry,
   businessWhatsAppNumber: string,
-  storeName = "Unbox Craving"
+  storeName = "Unbox Cravings - by Meenu's Kitchen"
 ): string {
   const phone = sanitizePhoneForWhatsApp(businessWhatsAppNumber);
   const msg = [

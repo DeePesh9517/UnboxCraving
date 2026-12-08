@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#6E4E44] hover:text-[#FF3B74] transition"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Unbox Craving Storefront
+          Back to Unbox Cravings - by Meenu&apos;s Kitchen Storefront
         </Link>
 
         <div className="rounded-[2rem] border border-pink-100 bg-white p-7 sm:p-9 shadow-2xl shadow-pink-500/10">

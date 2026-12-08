@@ -11,7 +11,7 @@ import {
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding Unbox Craving PostgreSQL database...");
+  console.log("Seeding Unbox Cravings - by Meenu's Kitchen PostgreSQL database...");
 
   await prisma.storeSetting.upsert({
     where: { id: "default" },
@@ -31,7 +31,7 @@ async function main() {
     where: { email: adminEmail },
     create: {
       email: adminEmail,
-      name: "Unbox Craving Owner",
+      name: "Meenu's Kitchen Admin",
       passwordHash: hashPassword(adminPassword),
       role: "OWNER",
     },

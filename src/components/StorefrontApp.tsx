@@ -346,7 +346,7 @@ export function StorefrontApp({
                   <div className="overflow-hidden rounded-[2rem] bg-white">
                     <img
                       src="/images/hero-bakery.jpg"
-                      alt="Unbox Craving colourful cakes, cupcakes, macarons and bakery box"
+                      alt="Unbox Cravings - by Meenu's Kitchen colourful cakes, cupcakes, macarons and bakery box"
                       className="aspect-square w-full object-cover"
                     />
                   </div>
@@ -740,7 +740,7 @@ export function StorefrontApp({
             <span>
               © {new Date().getFullYear()} {settings.storeName}. All rights reserved.
             </span>
-            <span>Placeholder logo &amp; treats ready — customize anytime in Admin Panel.</span>
+            <span>Unwrap. Indulge. Repeat. • Crafted fresh at Meenu&apos;s Kitchen.</span>
           </div>
         </div>
       </footer>
