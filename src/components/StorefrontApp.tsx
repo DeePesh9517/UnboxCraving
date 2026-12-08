@@ -677,12 +677,16 @@ export function StorefrontApp({
 
             <div className="md:col-span-4 space-y-2.5 text-sm text-[#6E4E44]">
               <h4 className="font-display text-base font-bold text-[#2D1610]">
-                Visit Our Kitchen
+                {settings.storeAddress?.trim()
+                  ? "Visit Our Kitchen"
+                  : "Kitchen Hours & Delivery"}
               </h4>
-              <p className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-[#FF3B74] mt-0.5" />
-                {settings.storeAddress}
-              </p>
+              {settings.storeAddress?.trim() && (
+                <p className="flex items-start gap-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#FF3B74] mt-0.5" />
+                  {settings.storeAddress}
+                </p>
+              )}
               <p className="flex items-center gap-2">
                 <Clock className="h-4 w-4 shrink-0 text-[#FFB800]" />
                 {settings.storeHours}

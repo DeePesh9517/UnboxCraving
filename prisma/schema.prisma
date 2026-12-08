@@ -145,7 +145,7 @@ model StoreSetting {
   whatsappNumber    String   @default("919876543210")
   instagramHandle   String   @default("@unboxcravings")
   announcementText  String   @default("100% Pure Eggless Bakery! Freshly baked to order • Same-day delivery on signature cakes ordered before 2 PM.")
-  storeAddress      String   @default("14 Blossom Lane, Indiranagar, Bengaluru 560038")
+  storeAddress      String   @default("")
   storeHours        String   @default("Tue - Sun: 10:00 AM - 9:00 PM")
   deliveryFee       Int      @default(79)
   freeDeliveryAbove Int      @default(1499)

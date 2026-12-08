@@ -1398,7 +1398,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-[#6E4E44] mb-1">
-                        Store Address
+                        Store Address (Optional — leave blank to hide)
                       </label>
                       <input
                         value={settings.storeAddress}
@@ -1408,6 +1408,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                             storeAddress: e.target.value,
                           })
                         }
+                        placeholder="Add address later when ready"
                         className="w-full rounded-xl border-2 border-orange-100 px-3.5 py-2.5 text-sm"
                       />
                     </div>

@@ -460,8 +460,10 @@ export function CartDrawer({
                 </div>
               ) : (
                 <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-900">
-                  <span className="font-bold block">Pickup Location:</span>
-                  {settings.storeAddress} ({settings.storeHours})
+                  <span className="font-bold block">Store Pickup:</span>
+                  {settings.storeAddress?.trim()
+                    ? `${settings.storeAddress} (${settings.storeHours})`
+                    : `Exact pickup location will be shared on WhatsApp after confirmation (${settings.storeHours})`}
                 </div>
               )}
 

@@ -9,7 +9,7 @@ export const DEFAULT_STORE_SETTING: Omit<StoreSetting, "updatedAt"> = {
   instagramHandle: "@unboxcravings",
   announcementText:
     "100% Pure Eggless Bakery! Freshly baked to order • Same-day delivery on signature cakes ordered before 2 PM • Free delivery above ₹1,499",
-  storeAddress: "14 Blossom Lane, Indiranagar, Bengaluru 560038",
+  storeAddress: "",
   storeHours: "Tue – Sun: 10:00 AM – 9:00 PM",
   deliveryFee: 79,
   freeDeliveryAbove: 1499,
