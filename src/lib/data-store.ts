@@ -6,6 +6,7 @@ import type { Prisma } from "@prisma/client";
 import { getPrisma, isPostgresConfigured } from "@/lib/prisma";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import {
+  DEFAULT_CATEGORIES,
   DEFAULT_STORE_SETTING,
   PLACEHOLDER_PRODUCTS,
   SAMPLE_CUSTOMERS,
@@ -13,6 +14,7 @@ import {
   SAMPLE_ORDERS_TEMPLATE,
 } from "@/lib/seed-data";
 import type {
+  Category,
   Customer,
   DashboardSummary,
   Inquiry,
@@ -36,6 +38,7 @@ interface LocalAdminRecord {
 }
 
 interface LocalDatabaseSchema {
+  categories: Category[];
   products: Product[];
   customers: Customer[];
   orders: Order[];
@@ -176,7 +179,15 @@ function buildInitialLocalDb(): LocalDatabaseSchema {
     },
   ];
 
+  const categories: Category[] = DEFAULT_CATEGORIES.map((c) => ({
+    ...c,
+    id: makeId("cat"),
+    createdAt: now,
+    updatedAt: now,
+  }));
+
   return {
+    categories,
     products,
     customers,
     orders,
@@ -206,6 +217,16 @@ function readLocalDb(): LocalDatabaseSchema {
       const raw = fs.readFileSync(LOCAL_DB_PATH, "utf8");
       const parsed = JSON.parse(raw) as LocalDatabaseSchema;
       if (parsed.storeSetting && Array.isArray(parsed.products)) {
+        if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) {
+          const now = new Date().toISOString();
+          parsed.categories = DEFAULT_CATEGORIES.map((c) => ({
+            ...c,
+            id: makeId("cat"),
+            createdAt: now,
+            updatedAt: now,
+          }));
+          writeLocalDb(parsed);
+        }
         globalForLocalDb.__ucLocalDb = parsed;
         return parsed;
       }
@@ -275,6 +296,47 @@ async function ensurePostgresBootstrapped() {
         role: "OWNER",
       },
     });
+  }
+
+  const categoryCount = await prisma.category.count();
+  if (categoryCount === 0) {
+    for (const c of DEFAULT_CATEGORIES) {
+      await prisma.category.upsert({
+        where: { name: c.name },
+        create: {
+          name: c.name,
+          slug: c.slug,
+          colorFrom: c.colorFrom,
+          colorTo: c.colorTo,
+          isActive: c.isActive,
+          sortOrder: c.sortOrder,
+        },
+        update: {},
+      });
+    }
+    // Preserve any extra custom category names already used by products
+    const existingProducts = await prisma.product.findMany({
+      select: { category: true },
+      distinct: ["category"],
+    });
+    let nextOrder = DEFAULT_CATEGORIES.length + 1;
+    for (const p of existingProducts) {
+      const exists = await prisma.category.findUnique({
+        where: { name: p.category },
+      });
+      if (!exists && p.category.trim()) {
+        await prisma.category.create({
+          data: {
+            name: p.category.trim(),
+            slug: `${slugify(p.category)}-${crypto.randomBytes(2).toString("hex")}`,
+            colorFrom: "#FF3B74",
+            colorTo: "#FF7A59",
+            isActive: true,
+            sortOrder: nextOrder++,
+          },
+        });
+      }
+    }
   }
 
   const productCount = await prisma.product.count();
@@ -398,6 +460,234 @@ export async function updateStoreSetting(
   };
   writeLocalDb(db);
   return db.storeSetting;
+}
+
+// ============================================================================
+// CATEGORIES
+// ============================================================================
+
+export async function listCategories(opts?: {
+  includeInactive?: boolean;
+}): Promise<Category[]> {
+  if (isPostgresConfigured()) {
+    await ensurePostgresBootstrapped();
+    const prisma = getPrisma();
+    const rows = await prisma.category.findMany({
+      where: opts?.includeInactive ? {} : { isActive: true },
+      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+    });
+    return rows.map((c) => ({
+      ...c,
+      createdAt: c.createdAt.toISOString(),
+      updatedAt: c.updatedAt.toISOString(),
+    }));
+  }
+
+  const db = readLocalDb();
+  return [...db.categories]
+    .filter((c) => (opts?.includeInactive ? true : c.isActive))
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+}
+
+export interface CategoryInput {
+  name: string;
+  colorFrom?: string;
+  colorTo?: string;
+  isActive?: boolean;
+  sortOrder?: number;
+}
+
+export async function createCategory(input: CategoryInput): Promise<Category> {
+  const cleanName = input.name.trim();
+  const baseSlug = slugify(cleanName);
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresBootstrapped();
+    const prisma = getPrisma();
+    const existing = await prisma.category.findFirst({
+      where: { name: { equals: cleanName, mode: "insensitive" } },
+    });
+    if (existing) {
+      throw new Error("A category with that name already exists.");
+    }
+    const count = await prisma.category.count();
+    const created = await prisma.category.create({
+      data: {
+        name: cleanName,
+        slug: `${baseSlug}-${crypto.randomBytes(2).toString("hex")}`,
+        colorFrom: input.colorFrom || "#FF3B74",
+        colorTo: input.colorTo || "#FF7A59",
+        isActive: input.isActive ?? true,
+        sortOrder: input.sortOrder ?? count + 1,
+      },
+    });
+    return {
+      ...created,
+      createdAt: created.createdAt.toISOString(),
+      updatedAt: created.updatedAt.toISOString(),
+    };
+  }
+
+  const db = readLocalDb();
+  const dup = db.categories.find(
+    (c) => c.name.toLowerCase() === cleanName.toLowerCase()
+  );
+  if (dup) {
+    throw new Error("A category with that name already exists.");
+  }
+
+  const now = new Date().toISOString();
+  const maxOrder = db.categories.reduce(
+    (max, c) => Math.max(max, c.sortOrder),
+    0
+  );
+  const category: Category = {
+    id: makeId("cat"),
+    name: cleanName,
+    slug: `${baseSlug}-${crypto.randomBytes(2).toString("hex")}`,
+    colorFrom: input.colorFrom || "#FF3B74",
+    colorTo: input.colorTo || "#FF7A59",
+    isActive: input.isActive ?? true,
+    sortOrder: input.sortOrder ?? maxOrder + 1,
+    createdAt: now,
+    updatedAt: now,
+  };
+  db.categories.push(category);
+  writeLocalDb(db);
+  return category;
+}
+
+export async function updateCategory(
+  id: string,
+  input: Partial<CategoryInput>
+): Promise<Category | null> {
+  const cleanName = input.name?.trim();
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresBootstrapped();
+    const prisma = getPrisma();
+    const existing = await prisma.category.findUnique({ where: { id } });
+    if (!existing) return null;
+
+    if (cleanName && cleanName.toLowerCase() !== existing.name.toLowerCase()) {
+      const dup = await prisma.category.findFirst({
+        where: {
+          name: { equals: cleanName, mode: "insensitive" },
+          NOT: { id },
+        },
+      });
+      if (dup) {
+        throw new Error("A category with that name already exists.");
+      }
+    }
+
+    const updated = await prisma.category.update({
+      where: { id },
+      data: {
+        ...(cleanName ? { name: cleanName } : {}),
+        ...(input.colorFrom !== undefined ? { colorFrom: input.colorFrom } : {}),
+        ...(input.colorTo !== undefined ? { colorTo: input.colorTo } : {}),
+        ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+        ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
+      },
+    });
+
+    // Propagate category rename to existing products automatically
+    if (cleanName && cleanName !== existing.name) {
+      await prisma.product.updateMany({
+        where: { category: existing.name },
+        data: { category: cleanName },
+      });
+    }
+
+    return {
+      ...updated,
+      createdAt: updated.createdAt.toISOString(),
+      updatedAt: updated.updatedAt.toISOString(),
+    };
+  }
+
+  const db = readLocalDb();
+  const idx = db.categories.findIndex((c) => c.id === id);
+  if (idx === -1) return null;
+
+  const existing = db.categories[idx];
+  if (cleanName && cleanName.toLowerCase() !== existing.name.toLowerCase()) {
+    const dup = db.categories.find(
+      (c) => c.id !== id && c.name.toLowerCase() === cleanName.toLowerCase()
+    );
+    if (dup) {
+      throw new Error("A category with that name already exists.");
+    }
+  }
+
+  db.categories[idx] = {
+    ...existing,
+    ...(cleanName ? { name: cleanName } : {}),
+    ...(input.colorFrom !== undefined ? { colorFrom: input.colorFrom } : {}),
+    ...(input.colorTo !== undefined ? { colorTo: input.colorTo } : {}),
+    ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+    ...(input.sortOrder !== undefined ? { sortOrder: input.sortOrder } : {}),
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (cleanName && cleanName !== existing.name) {
+    for (const p of db.products) {
+      if (p.category === existing.name) {
+        p.category = cleanName;
+      }
+    }
+  }
+
+  writeLocalDb(db);
+  return db.categories[idx];
+}
+
+export async function deleteCategory(id: string): Promise<boolean> {
+  if (isPostgresConfigured()) {
+    await ensurePostgresBootstrapped();
+    const prisma = getPrisma();
+    const existing = await prisma.category.findUnique({ where: { id } });
+    if (!existing) return false;
+    await prisma.category.delete({ where: { id } });
+    return true;
+  }
+
+  const db = readLocalDb();
+  const before = db.categories.length;
+  db.categories = db.categories.filter((c) => c.id !== id);
+  if (db.categories.length === before) return false;
+  writeLocalDb(db);
+  return true;
+}
+
+export async function reorderCategories(orderedIds: string[]): Promise<Category[]> {
+  if (isPostgresConfigured()) {
+    await ensurePostgresBootstrapped();
+    const prisma = getPrisma();
+    await prisma.$transaction(
+      orderedIds.map((id, index) =>
+        prisma.category.update({
+          where: { id },
+          data: { sortOrder: index + 1 },
+        })
+      )
+    );
+    return listCategories({ includeInactive: true });
+  }
+
+  const db = readLocalDb();
+  const orderMap = new Map(orderedIds.map((id, i) => [id, i + 1]));
+  for (const c of db.categories) {
+    const newOrder = orderMap.get(c.id);
+    if (newOrder !== undefined) {
+      c.sortOrder = newOrder;
+      c.updatedAt = new Date().toISOString();
+    }
+  }
+  db.categories.sort((a, b) => a.sortOrder - b.sortOrder);
+  writeLocalDb(db);
+  return db.categories;
 }
 
 // ============================================================================

@@ -1,4 +1,55 @@
-import type { Product, StoreSetting, Customer, Order, Inquiry } from "@/types";
+import type { Category, Product, StoreSetting, Customer, Order, Inquiry } from "@/types";
+
+export const DEFAULT_CATEGORIES: Omit<Category, "id" | "createdAt" | "updatedAt">[] = [
+  {
+    name: "Celebration Cakes",
+    slug: "celebration-cakes",
+    colorFrom: "#FF3B74",
+    colorTo: "#FF6B9D",
+    isActive: true,
+    sortOrder: 1,
+  },
+  {
+    name: "Bento & Mini Cakes",
+    slug: "bento-mini-cakes",
+    colorFrom: "#7C5CFF",
+    colorTo: "#A78BFA",
+    isActive: true,
+    sortOrder: 2,
+  },
+  {
+    name: "Cupcakes",
+    slug: "cupcakes",
+    colorFrom: "#FFB800",
+    colorTo: "#FF8A00",
+    isActive: true,
+    sortOrder: 3,
+  },
+  {
+    name: "Brownies & Blondies",
+    slug: "brownies-blondies",
+    colorFrom: "#8B4513",
+    colorTo: "#C26A3D",
+    isActive: true,
+    sortOrder: 4,
+  },
+  {
+    name: "Cheesecakes",
+    slug: "cheesecakes",
+    colorFrom: "#F59E0B",
+    colorTo: "#EC4899",
+    isActive: true,
+    sortOrder: 5,
+  },
+  {
+    name: "Gift Hampers",
+    slug: "gift-hampers",
+    colorFrom: "#14B884",
+    colorTo: "#0EA5E9",
+    isActive: true,
+    sortOrder: 6,
+  },
+];
 
 export const DEFAULT_STORE_SETTING: Omit<StoreSetting, "updatedAt"> = {
   id: "default",

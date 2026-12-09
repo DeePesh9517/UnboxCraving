@@ -1,6 +1,7 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { hashPassword } from "../src/lib/auth";
 import {
+  DEFAULT_CATEGORIES,
   DEFAULT_STORE_SETTING,
   PLACEHOLDER_PRODUCTS,
   SAMPLE_CUSTOMERS,
@@ -37,6 +38,21 @@ async function main() {
     },
     update: {},
   });
+
+  for (const cat of DEFAULT_CATEGORIES) {
+    await prisma.category.upsert({
+      where: { name: cat.name },
+      create: {
+        name: cat.name,
+        slug: cat.slug,
+        colorFrom: cat.colorFrom,
+        colorTo: cat.colorTo,
+        isActive: cat.isActive,
+        sortOrder: cat.sortOrder,
+      },
+      update: {},
+    });
+  }
 
   for (const product of PLACEHOLDER_PRODUCTS) {
     await prisma.product.upsert({

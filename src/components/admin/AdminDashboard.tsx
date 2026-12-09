@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import {
   ORDER_STATUS_META,
+  type Category,
   type Customer,
   type DashboardSummary,
   type Inquiry,
@@ -43,6 +44,7 @@ import {
 } from "@/types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ProductEditorModal } from "@/components/admin/ProductEditorModal";
+import { CategoryManager } from "@/components/admin/CategoryManager";
 import {
   buildAdminFollowUpWhatsAppUrl,
   formatINR,
@@ -63,6 +65,9 @@ interface AdminDashboardProps {
 export function AdminDashboard({ admin }: AdminDashboardProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [listingsSubTab, setListingsSubTab] = useState<"items" | "categories">(
+    "items"
+  );
   const [visitorSubTab, setVisitorSubTab] = useState<
     "customers" | "inquiries" | "analytics"
   >("customers");
@@ -71,6 +76,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [visitors, setVisitors] = useState<VisitorLog[]>([]);
@@ -104,11 +110,12 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
   const loadAllData = useCallback(async () => {
     setLoading(true);
     try {
-      const [dashRes, ordRes, prodRes, custRes, inqRes, visRes, setRes] =
+      const [dashRes, ordRes, prodRes, catRes, custRes, inqRes, visRes, setRes] =
         await Promise.all([
           fetch("/api/admin/dashboard"),
           fetch("/api/orders"),
           fetch("/api/products?all=true"),
+          fetch("/api/categories?all=true"),
           fetch("/api/customers"),
           fetch("/api/inquiries"),
           fetch("/api/visitors?limit=150"),
@@ -120,10 +127,11 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
         return;
       }
 
-      const [dash, ord, prod, cust, inq, vis, set] = await Promise.all([
+      const [dash, ord, prod, cat, cust, inq, vis, set] = await Promise.all([
         dashRes.json(),
         ordRes.json(),
         prodRes.json(),
+        catRes.json(),
         custRes.json(),
         inqRes.json(),
         visRes.json(),
@@ -133,6 +141,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
       setSummary(dash);
       setOrders(ord.orders || []);
       setProducts(prod.products || []);
+      setCategories(cat.categories || []);
       setCustomers(cust.customers || []);
       setInquiries(inq.inquiries || []);
       setVisitors(vis.visitors || []);
@@ -918,32 +927,60 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
             )}
 
             {/* ============================================================ */}
-            {/* TAB 3: PRODUCTS / LISTINGS CRUD */}
+            {/* TAB 3: PRODUCTS / LISTINGS & CATEGORIES CRUD */}
             {/* ============================================================ */}
             {activeTab === "products" && (
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="font-display text-2xl font-bold">
-                      Bakery Listings ({products.length})
-                    </h2>
-                    <p className="text-xs text-[#6E4E44]">
-                      Add new cakes &amp; treats, edit prices/variants, toggle
-                      visibility, or remove items.
-                    </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setListingsSubTab("items")}
+                      className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition ${
+                        listingsSubTab === "items"
+                          ? "bg-[#2D1610] text-white shadow-sm"
+                          : "bg-white border border-pink-100 text-[#6E4E44] hover:border-[#FF3B74]"
+                      }`}
+                    >
+                      Bakery Items ({products.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setListingsSubTab("categories")}
+                      className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition ${
+                        listingsSubTab === "categories"
+                          ? "bg-gradient-to-r from-[#7C5CFF] to-[#FF3B74] text-white shadow-sm"
+                          : "bg-white border border-pink-100 text-[#6E4E44] hover:border-[#7C5CFF]"
+                      }`}
+                    >
+                      Menu Categories ({categories.length})
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setEditingProduct(null)}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF3B74] to-[#FF7A59] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#FF3B74]/25 hover:brightness-105"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add New Listing
-                  </button>
+
+                  {listingsSubTab === "items" && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingProduct(null)}
+                      className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF3B74] to-[#FF7A59] px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#FF3B74]/25 hover:brightness-105"
+                    >
+                      <Plus className="h-4 w-4" />
+                      Add New Listing
+                    </button>
+                  )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {products.map((product) => (
+                {listingsSubTab === "categories" ? (
+                  <CategoryManager
+                    categories={categories}
+                    products={products}
+                    onChanged={(msg) => {
+                      notify(msg);
+                      loadAllData();
+                    }}
+                  />
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {products.map((product) => (
                     <div
                       key={product.id}
                       className={`rounded-3xl border bg-white p-4 shadow-sm flex flex-col gap-3 ${
@@ -1028,8 +1065,9 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1524,6 +1562,7 @@ export function AdminDashboard({ admin }: AdminDashboardProps) {
       {editingProduct !== undefined && (
         <ProductEditorModal
           product={editingProduct}
+          categories={categories}
           onClose={() => setEditingProduct(undefined)}
           onSaved={() => {
             notify(

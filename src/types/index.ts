@@ -1,3 +1,15 @@
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  colorFrom: string;
+  colorTo: string;
+  isActive: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface ProductVariant {
   label: string;
   weight: string;
@@ -217,6 +229,15 @@ export const BAKERY_CATEGORIES = [
   "Brownies & Blondies",
   "Cheesecakes",
   "Gift Hampers",
+] as const;
+
+export const CATEGORY_COLOR_PRESETS = [
+  { label: "Berry Pink", from: "#FF3B74", to: "#FF6B9D" },
+  { label: "Lavender Pop", from: "#7C5CFF", to: "#A78BFA" },
+  { label: "Sunny Mango", from: "#FFB800", to: "#FF8A00" },
+  { label: "Belgian Cocoa", from: "#8B4513", to: "#C26A3D" },
+  { label: "Sunset Coral", from: "#F59E0B", to: "#EC4899" },
+  { label: "Pistachio Mint", from: "#14B884", to: "#0EA5E9" },
 ] as const;
 
 export const DELIVERY_SLOTS = [

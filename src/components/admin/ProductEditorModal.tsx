@@ -2,10 +2,16 @@
 
 import React, { useState } from "react";
 import { X, Plus, Trash2, Loader2, Image as ImageIcon } from "lucide-react";
-import { BAKERY_CATEGORIES, type Product, type ProductVariant } from "@/types";
+import {
+  BAKERY_CATEGORIES,
+  type Category,
+  type Product,
+  type ProductVariant,
+} from "@/types";
 
 interface ProductEditorModalProps {
   product: Product | null; // null = create new
+  categories: Category[];
   onClose: () => void;
   onSaved: () => void;
 }
@@ -23,12 +29,22 @@ const PRESET_IMAGES = [
 
 export function ProductEditorModal({
   product,
+  categories,
   onClose,
   onSaved,
 }: ProductEditorModalProps) {
+  const categoryOptions = Array.from(
+    new Set([
+      ...(categories.length > 0
+        ? categories.map((c) => c.name)
+        : [...BAKERY_CATEGORIES]),
+      ...(product?.category ? [product.category] : []),
+    ])
+  );
+
   const [name, setName] = useState(product?.name || "");
   const [category, setCategory] = useState(
-    product?.category || BAKERY_CATEGORIES[0]
+    product?.category || categoryOptions[0] || BAKERY_CATEGORIES[0]
   );
   const [description, setDescription] = useState(product?.description || "");
   const [shortTag, setShortTag] = useState(product?.shortTag || "");
@@ -196,7 +212,7 @@ export function ProductEditorModal({
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full rounded-xl border-2 border-orange-100 bg-white px-3.5 py-2.5 text-sm focus:border-[#FF3B74] focus:outline-none"
               >
-                {BAKERY_CATEGORIES.map((cat) => (
+                {categoryOptions.map((cat) => (
                   <option key={cat} value={cat}>
                     {cat}
                   </option>

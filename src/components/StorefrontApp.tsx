@@ -20,7 +20,7 @@ import {
   ChevronRight,
   Lock,
 } from "lucide-react";
-import { BAKERY_CATEGORIES, type CartItem, type Product, type StoreSetting } from "@/types";
+import type { CartItem, Category, Product, StoreSetting } from "@/types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { VisitorTracker } from "@/components/VisitorTracker";
 import { ProductModal } from "@/components/ProductModal";
@@ -31,24 +31,17 @@ import { formatINR, sanitizePhoneForWhatsApp } from "@/lib/whatsapp";
 
 interface StorefrontAppProps {
   initialProducts: Product[];
+  initialCategories: Category[];
   settings: StoreSetting;
 }
 
-const CATEGORY_COLORS: Record<string, string> = {
-  All: "from-[#FF3B74] to-[#FF7A59]",
-  "Celebration Cakes": "from-[#FF3B74] to-[#FF6B9D]",
-  "Bento & Mini Cakes": "from-[#7C5CFF] to-[#A78BFA]",
-  Cupcakes: "from-[#FFB800] to-[#FF8A00]",
-  "Brownies & Blondies": "from-[#8B4513] to-[#C26A3D]",
-  Cheesecakes: "from-[#F59E0B] to-[#EC4899]",
-  "Gift Hampers": "from-[#14B884] to-[#0EA5E9]",
-};
-
 export function StorefrontApp({
   initialProducts,
+  initialCategories,
   settings,
 }: StorefrontAppProps) {
   const [products] = useState<Product[]>(initialProducts);
+  const [categoryList] = useState<Category[]>(initialCategories);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">(
@@ -175,7 +168,18 @@ export function StorefrontApp({
     `Hi ${settings.storeName}! I'd like to ask about your cakes and bakery treats.`
   )}`;
 
-  const categories = ["All", ...BAKERY_CATEGORIES];
+  const categoryPills = useMemo(
+    () => [
+      { id: "all", name: "All", colorFrom: "#FF3B74", colorTo: "#FF7A59" },
+      ...categoryList.map((c) => ({
+        id: c.id,
+        name: c.name,
+        colorFrom: c.colorFrom,
+        colorTo: c.colorTo,
+      })),
+    ],
+    [categoryList]
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFBF5] pb-20 md:pb-0">
@@ -500,21 +504,27 @@ export function StorefrontApp({
 
           {/* Interactive Category Pills */}
           <div className="mt-6 flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
-              const grad = CATEGORY_COLORS[cat] || "from-[#FF3B74] to-[#FF7A59]";
+            {categoryPills.map((cat) => {
+              const active = selectedCategory === cat.name;
               return (
                 <button
-                  key={cat}
+                  key={cat.id}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => setSelectedCategory(cat.name)}
+                  style={
+                    active
+                      ? {
+                          backgroundImage: `linear-gradient(to right, ${cat.colorFrom}, ${cat.colorTo})`,
+                        }
+                      : undefined
+                  }
                   className={`shrink-0 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition ${
                     active
-                      ? `bg-gradient-to-r ${grad} text-white shadow-lg shadow-pink-500/20 scale-[1.02]`
+                      ? "text-white shadow-lg shadow-pink-500/20 scale-[1.02]"
                       : "bg-white border border-pink-100 text-[#5C3D34] hover:border-[#FF3B74] hover:text-[#FF3B74]"
                   }`}
                 >
-                  {cat}
+                  {cat.name}
                 </button>
               );
             })}
